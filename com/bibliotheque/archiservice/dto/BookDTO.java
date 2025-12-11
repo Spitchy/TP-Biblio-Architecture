@@ -3,6 +3,7 @@ package com.bibliotheque.archiservice.dto;
 import com.bibliotheque.archiservice.core.data.Book;
 
 // Pattern : DTO (Data Transfer Object) - Utilisé pour l'affichage ou le transfert de données
+// - voir https://martinfowler.com/eaaCatalog/dataTransferObject.html
 public class BookDTO {
     private final long id;
     private final String title;

@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 /**
  * Pattern : Service Layer - Gère la logique métier des emprunts/retours.
  * Interagit avec les Repositories et les services externes (Notifications).
+ * - voir https://martinfowler.com/eaaCatalog/serviceLayer.html
  */
 public class LoanService {
     private final BookRepository bookRepository;

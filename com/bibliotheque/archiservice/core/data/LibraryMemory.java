@@ -12,7 +12,7 @@ import java.util.Map;
 public class LibraryMemory {
 
     // Pattern : Singleton - Garantie une seule instance de la mémoire pour
-    // l'application
+    // l'application - voir https://refactoring.guru/design-patterns/singleton
     private static LibraryMemory instance = null;
 
     // Attributs pour stocker les entités

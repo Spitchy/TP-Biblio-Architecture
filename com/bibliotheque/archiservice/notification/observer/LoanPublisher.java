@@ -9,6 +9,7 @@ import java.util.List;
  * et les notifie lorsqu'un événement important (un prêt) se produit.
  * * Les NotificationStrategy implémentent LoanSubscriber et sont utilisées ici
  * comme Abonnés.
+ * - voir https://refactoring.guru/design-patterns/observer
  */
 public class LoanPublisher {
 

@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 /**
  * Pattern : Service Layer - Gère la logique métier relative aux livres.
+ * - voir https://martinfowler.com/eaaCatalog/serviceLayer.html
  */
 public class BookService {
 
@@ -20,6 +21,7 @@ public class BookService {
     // Création d'un livre en utilisant le Builder
     public BookDTO createBook(String title, String author) {
         // Pattern : Builder - Utilisé pour construire l'entité Book de manière propre
+        // - voir https://refactoring.guru/design-patterns/builder
         Book newBook = new Book.Builder(0, title, author) // ID 0 indique une nouvelle entité
                 .build();
         Book savedBook = bookRepository.save(newBook);

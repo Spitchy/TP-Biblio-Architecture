@@ -6,6 +6,8 @@ import java.util.Optional;
 /**
  * Implémentation concrète du Repository pour les livres, utilisant
  * LibraryMemory.
+ * Pattern : Repository - voir
+ * https://martinfowler.com/eaaCatalog/repository.html
  */
 public class BookRepositoryImpl implements BookRepository {
 

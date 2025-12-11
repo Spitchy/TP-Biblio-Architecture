@@ -12,6 +12,7 @@ public class Book {
     private boolean isAvailable;
 
     // Pattern : Builder - Utilisé pour construire un objet Book de manière lisible
+    // - voir https://refactoring.guru/design-patterns/builder
     public static class Builder {
         private final long id;
         private final String title;

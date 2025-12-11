@@ -31,22 +31,23 @@ public class App {
 
     static {
         // Pattern : Singleton - LibraryMemory garantit une seule instance pour les
-        // données
+        // données - voir https://refactoring.guru/design-patterns/singleton
         LibraryMemory libraryMemory = LibraryMemory.getInstance();
 
         // Initialisation des dépendances
         BookRepositoryImpl bookRepository = new BookRepositoryImpl(libraryMemory);
 
         // Pattern : Observer (Sujet/Publisher) - L'objet qui notifie les abonnés lors
-        // d'un prêt
+        // d'un prêt - voir https://refactoring.guru/design-patterns/observer
         LoanPublisher loanPublisher = new LoanPublisher();
 
         // Pattern : Factory Method - Utilisé par les services pour créer des
-        // notifications
+        // notifications - voir https://refactoring.guru/design-patterns/factory-method
         NotificationFactory notificationFactory = new NotificationFactory(loanPublisher);
 
         BOOK_SERVICE = new BookService(bookRepository);
         // Pattern : Service Layer - LoanService contient la logique métier de prêt
+        // - voir https://martinfowler.com/eaaCatalog/serviceLayer.html
         LOAN_SERVICE = new LoanService(bookRepository, libraryMemory, notificationFactory);
 
         // Configuration initiale des stratégies de notification (pour l'exemple)
@@ -108,6 +109,7 @@ public class App {
         System.out.println("\nListe des livres disponibles :");
         for (BookDTO bookDTO : BOOK_SERVICE.getAllBooks()) {
             // Pattern : DTO (Data Transfer Object) - on n'expose pas l'objet interne Book
+            // - voir https://martinfowler.com/eaaCatalog/dataTransferObject.html
             System.out.println("ID: " + bookDTO.getId() +
                     ", Titre: " + bookDTO.getTitle() +
                     ", Auteur: " + bookDTO.getAuthor() +
@@ -146,6 +148,7 @@ public class App {
         System.out.println("\nListe des emprunts en cours :");
         for (LoanDTO loanDTO : LOAN_SERVICE.getAllLoans()) {
             // Pattern : DTO (Data Transfer Object)
+            // - voir https://martinfowler.com/eaaCatalog/dataTransferObject.html
             System.out.println("ID Prêt: " + loanDTO.getId() +
                     ", Livre: " + loanDTO.getBookTitle() +
                     ", Utilisateur: " + loanDTO.getUserName() +
